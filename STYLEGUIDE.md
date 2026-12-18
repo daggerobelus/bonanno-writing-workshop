@@ -97,6 +97,14 @@ https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,
 - **Footer**: solid `--ink`, paper-toned text, Fraunces brand, mono labels.
 - **Price/menu rows**: `.menu-line` — name + `(72hr)` mono aside + dotted leader +
   Fraunces price + pencil arrow.
+- **Closed state for on-demand essay review** (homepage `§ 3`, `section.review`): add
+  `is-closed` to the section. That hides the "currently open" hand-note and shows the
+  `.review-closed-note` hand-note instead (full `--pencil`), fades the intro paragraph,
+  the "What's included" card and the price menu to 0.4, draws a hand-drawn red-pencil
+  strike through each `.menu-line` (same mark as the hero's `.mark-strike`), and
+  disables the checkout links. The "Get in touch" footline stays full strength and
+  clickable. The Stripe hrefs stay in the markup — the pre-push hook counts them. See
+  §6 for the open/close protocol.
 - **Carousels** (testimonials, hero draft-card): grid-stacked slides (`grid-area: 1/1`)
   fading via `.is-active`; fade out fully before fade in (`transition-delay` on the
   incoming slide) so text never overlaps text. Auto-advance 7–10s, pause on hover.
@@ -130,13 +138,27 @@ https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,
   async review $75/$110/$100/$150). Sessions are single hours — as of Sep 21 2026 every
   rate reads "per hour"/"/hr" and package copy says "8 one-hour sessions" (site, packages
   calculator, welcome packet, and bww-manager invoices/emails). Package rules (one package
-  as of Aug 29 2026: 8 one-hour sessions booked in advance saves 20% and includes 2 async
-  essay reviews; billed
+  as of Aug 29 2026: 8 one-hour sessions booked in advance saves 20%; billed
   upfront; free rescheduling within the 12-week package period — expiry is N+4 weeks,
-  matching the bww-manager app; additional async reviews $50 each), and payment
-  methods. The College Essay Intensive ($1,400/$2,000 +
+  matching the bww-manager app), and payment methods. **As of Dec 18 2026 packages no
+  longer include essay reviews and there is no $50 package-holder review rate** —
+  removed from the homepage, the packages calculator (now sessions-only) and the
+  welcome packet. Don't reintroduce either. The College Essay Intensive ($1,400/$2,000 +
   deposit footnote) is off the site as of Aug 29 2026 — parked verbatim in
   `snippets/intensive-section.html` for easy restore; its CSS remains in index.html.
+- **Opening/closing on-demand essay review.** Sarah decides when review closes and
+  supplies the closed-note wording and dates herself — never write it for her.
+  - *To close:* add `is-closed` to `<section class="review ms" id="essay-review">` in
+    index.html and put her wording in the `.review-closed-note` span. Don't remove the
+    Stripe links or the open note (the switch hides it).
+  - *To reopen:* remove `is-closed`. Everything reverts: the open note returns, the grey
+    and the strikes go away, and the links work again. Leave the closed note in the
+    markup for next time; it's hidden while open.
+  - Closing the site section doesn't deactivate the Stripe payment links themselves;
+    that's done in the Stripe dashboard if needed.
+  - Closure log: May 20–28 2026 (workload, earlier design); Dec 18 2026 – Jan 2 2027
+    (holidays: "Closed from 18 December 2026 to 2 January 2027. I look forward to
+    reading your work in the new year!").
 - Newsletters: monthly "Advice from the Workshop"; issues live at
   `/writing-tips/issue-NN.html` and follow the issue template (see issue-01 for the
   canonical structure; 02 and 03 for the callback and spectrum variants).
