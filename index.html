@@ -830,11 +830,22 @@
         .avail-note {
             display: inline-flex;
             align-items: baseline;
+            flex-wrap: wrap;
             gap: 10px;
             margin: -22px 0 42px;
         }
 
         .avail-note .hand-note { transform: rotate(-1.5deg); }
+        .avail-note .avail-link {
+            margin-left: 6px;
+            white-space: nowrap;
+            text-decoration: underline;
+            text-decoration-thickness: 1.5px;
+            text-underline-offset: 4px;
+            text-decoration-color: var(--pencil-soft);
+            transition: text-decoration-color 0.15s;
+        }
+        .avail-note .avail-link:hover { text-decoration-color: var(--pencil); }
 
         .rate-sheets {
             display: grid;
@@ -1768,6 +1779,7 @@
     </div>
     <div class="avail-note reveal">
         <span class="hand-note">waitlist for winter/spring 2027 now open</span>
+        <a class="hand-note avail-link" href="#contact">join waitlist here →</a>
     </div>
     <p class="reveal" style="color: var(--ink-soft); max-width: 36em; margin: -26px 0 44px;">Transparent pricing. All sessions are one-on-one over Zoom or in person in NYC.</p>
 
