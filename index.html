@@ -1172,6 +1172,13 @@
             margin: -18px 0 34px;
         }
 
+        /* Open/closed toggle: add `is-closed` to section.review to close on-demand review.
+           Stripe hrefs stay in the markup (pre-push hook counts them); links are disabled via CSS. */
+        .review-closed-note { display: none; }
+        .review.is-closed .review-open-note { display: none; }
+        .review.is-closed .review-closed-note { display: inline-block; margin: -18px 0 34px; }
+        .review.is-closed .menu-line { opacity: 0.45; pointer-events: none; }
+
         .review-footline {
             margin-top: 34px;
             font-size: 16px;
@@ -1792,13 +1799,14 @@
 <!-- College Essay Intensive section parked in snippets/intensive-section.html (Aug 2026) — paste back here to restore. -->
 
 <!-- ── On-demand review ── -->
-<section class="review ms" id="essay-review">
+<section class="review ms is-closed" id="essay-review">
     <span class="proofmark proofmark-hand" aria-hidden="true" style="top: 20px; right: 6%; font-size: 280px;">^</span>
     <div class="section-head reveal">
         <span class="section-no">§ 3</span>
         <h2>On-demand essay review</h2>
     </div>
     <span class="hand-note review-open-note reveal" style="transform: rotate(-1.5deg);">currently open — no appointment needed</span>
+    <span class="hand-note review-closed-note reveal" style="transform: rotate(-1.5deg);">Closed from 18 December 2026 to 2 January 2027. I look forward to reading your work in the new year!</span>
     <p class="reveal" style="color: var(--ink-soft); max-width: 34em; margin-bottom: 48px;">Don't need a full session? Submit your writing and receive detailed margin notes and an endnote summary with a concrete diagnosis about your writing strengths and areas for improvement along with an actionable revision plan.</p>
 
     <div class="review-grid">
