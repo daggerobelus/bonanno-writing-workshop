@@ -154,11 +154,17 @@ https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,
   - *To reopen:* remove `is-closed`. Everything reverts: the open note returns, the grey
     and the strikes go away, and the links work again. Leave the closed note in the
     markup for next time; it's hidden while open.
+  - *General closures (holidays/away):* the contact section (`section.contact`) has the
+    same switch. Add `is-closed` to show the `.contact-closed-note` hand-note above the
+    "get back to you within 2 business days" line; remove it to hide. Sarah's wording
+    comes from her email out-of-office reply. Close both sections together for a full
+    closure. She blocks the dates in Calendly herself.
   - Closing the site section doesn't deactivate the Stripe payment links themselves;
     that's done in the Stripe dashboard if needed.
   - Closure log: May 20–28 2026 (workload, earlier design); Dec 18 2026 – Jan 2 2027
-    (holidays: "Closed from 18 December 2026 to 2 January 2027. I look forward to
-    reading your work in the new year!").
+    (holidays, full closure — review note: "Closed from 18 December 2026 to 2 January
+    2027. I look forward to reading your work in the new year!"; contact note from her
+    out-of-office reply).
 - Newsletters: monthly "Advice from the Workshop"; issues live at
   `/writing-tips/issue-NN.html` and follow the issue template (see issue-01 for the
   canonical structure; 02 and 03 for the callback and spectrum variants).
