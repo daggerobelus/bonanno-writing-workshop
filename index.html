@@ -1177,7 +1177,20 @@
         .review-closed-note { display: none; }
         .review.is-closed .review-open-note { display: none; }
         .review.is-closed .review-closed-note { display: inline-block; margin: -18px 0 34px; }
-        .review.is-closed .menu-line { opacity: 0.45; pointer-events: none; }
+        .review.is-closed > p,
+        .review.is-closed .included-card,
+        .review.is-closed .menu-block > h3,
+        .review.is-closed .menu-line > * { opacity: 0.4; }
+        /* Red-pencil strike through each price line (same hand-drawn mark as the hero's .mark-strike) */
+        .review.is-closed .menu-line { position: relative; pointer-events: none; }
+        .review.is-closed .menu-line::after {
+            content: '';
+            position: absolute;
+            left: -1%; right: -1%;
+            top: 50%; height: 12px; margin-top: -6px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 C 20 3.5, 45 7.5, 70 4.5 S 92 6.5, 99 4' fill='none' stroke='%23a83c28' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+        }
+        .review.is-closed .menu-line:nth-of-type(2n)::after { transform: scaleX(-1); }
 
         .review-footline {
             margin-top: 34px;
@@ -1783,8 +1796,8 @@
     </div>
 
     <div class="rate-note reveal">
-        <span class="hand-note">booking 8 one-hour sessions in advance saves 20% — and includes 2 on-demand essay reviews</span>
-        <p class="type-meta" style="margin-top: 10px;">Packages are billed upfront and include free rescheduling within the package period (12 weeks) · additional on-demand essay reviews at $50 each</p>
+        <span class="hand-note">booking 8 one-hour sessions in advance saves 20%</span>
+        <p class="type-meta" style="margin-top: 10px;">Packages are billed upfront and include free rescheduling within the package period (12 weeks)</p>
     </div>
 
     <div class="consult reveal">

@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Custom Packages — Bonanno Writing Workshop</title>
-    <meta name="description" content="Custom tutoring packages at Bonanno Writing Workshop: build a package of sessions and on-demand essay reviews and see the total.">
+    <meta name="description" content="Custom tutoring packages at Bonanno Writing Workshop: build a package of sessions and see the total.">
     <meta name="robots" content="noindex">
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Custom Packages — Bonanno Writing Workshop">
-    <meta property="og:description" content="Build a package of sessions and on-demand essay reviews and see the total.">
+    <meta property="og:description" content="Build a package of sessions and see the total.">
     <meta property="og:image" content="https://bonannoworkshop.com/og-image.png">
     <meta property="og:url" content="https://bonannoworkshop.com/packages">
 
@@ -202,7 +202,7 @@
         /* Controls */
         .controls {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 28px 32px;
             margin-bottom: 30px;
         }
@@ -399,11 +399,6 @@
             padding: 26px 20px 0;
         }
 
-        @media (max-width: 720px) {
-            .controls { grid-template-columns: 1fr 1fr; }
-            .field-date { grid-column: 1 / -1; }
-        }
-
         @media (max-width: 620px) {
             body { padding: 18px 10px 40px; }
             .masthead { padding: 34px 26px 0; }
@@ -462,15 +457,6 @@
                         </div>
                     </div>
 
-                    <div class="field">
-                        <label class="type-label" for="reviews">Essay reviews</label>
-                        <div class="stepper">
-                            <button type="button" data-step="reviews" data-dir="-1" aria-label="Fewer essay reviews" disabled>&minus;</button>
-                            <input type="number" id="reviews" min="2" max="40" step="1" value="2" inputmode="numeric" autocomplete="off">
-                            <button type="button" data-step="reviews" data-dir="1" aria-label="More essay reviews">+</button>
-                        </div>
-                    </div>
-
                     <div class="field field-date">
                         <label class="type-label" for="start">First session</label>
                         <input type="date" id="start" aria-label="First session date (optional)" aria-describedby="period-text" autocomplete="off">
@@ -484,18 +470,6 @@
                         <span class="l-dots"></span>
                         <span class="l-price" id="row-sessions-price">$960</span>
                     </li>
-                    <li>
-                        <span class="l-name" id="row-included-name">2 on-demand essay reviews</span>
-                        <span class="l-note" id="row-included-note">included · $150 value</span>
-                        <span class="l-dots"></span>
-                        <span class="l-price">$0</span>
-                    </li>
-                    <li id="row-extra" hidden>
-                        <span class="l-name" id="row-extra-name">1 additional essay review</span>
-                        <span class="l-note" id="row-extra-note">× $50</span>
-                        <span class="l-dots"></span>
-                        <span class="l-price" id="row-extra-price">$50</span>
-                    </li>
                     <li class="total">
                         <span class="l-name">Package total</span>
                         <span class="l-dots"></span>
@@ -508,10 +482,10 @@
                         <li class="save-total">
                             <span class="l-name">Total savings</span>
                             <span class="l-dots"></span>
-                            <span class="l-price" id="save-total-price">$390</span>
+                            <span class="l-price" id="save-total-price">$240</span>
                         </li>
                     </ul>
-                    <span class="hand-note" id="savings-note">29% off compared to booking everything individually</span>
+                    <span class="hand-note" id="savings-note">20% off compared to booking everything individually</span>
                 </div>
 
                 <div class="period">
@@ -523,7 +497,7 @@
         </div>
 
         <div class="fineprint">
-            <p>Packages are billed upfront, are non-refundable, and include free rescheduling within the package period. Additional async essay reviews at $50 each.</p>
+            <p>Packages are billed upfront, are non-refundable, and include free rescheduling within the package period.</p>
             <p>Package clients pay via Zelle (914-960-4398), which I prefer, or Venmo (@bonannowriting), which I'm also happy to accept.</p>
         </div>
 
@@ -544,14 +518,10 @@
         apps:     { pkg: 144, full: 180 }
     };
     var BASE_SESSIONS = 8;
-    var BASE_REVIEWS = 2;
-    var SESSIONS_PER_REVIEW = 4;
-    var EXTRA_REVIEW = 50;
-    var FULL_REVIEW = 75;
     var PERIOD_PAD_WEEKS = 4;
 
     var $ = function (id) { return document.getElementById(id); };
-    var sessionsEl = $('sessions'), reviewsEl = $('reviews'), startEl = $('start');
+    var sessionsEl = $('sessions'), startEl = $('start');
     var radios = document.querySelectorAll('input[name="service"]');
 
     function money(n) { return '$' + n.toLocaleString('en-US'); }
@@ -564,10 +534,6 @@
         v = Math.min(max, Math.max(min, v));
         el.value = v;
         return v;
-    }
-
-    function includedReviews(sessions) {
-        return BASE_REVIEWS + Math.floor((sessions - BASE_SESSIONS) / SESSIONS_PER_REVIEW);
     }
 
     function parseLocalDate(str) {
@@ -588,43 +554,23 @@
         });
     }
 
-    // Reviews the family has deliberately added above the included count.
-    // Included reviews rise and fall with the session count; only this number bills at $50.
-    var extra = 0;
-
-    function update(fromReviews) {
+    function update() {
         var service = document.querySelector('input[name="service"]:checked').value;
         var rate = RATES[service];
         var sessions = clamp(sessionsEl);
-        var included = includedReviews(sessions);
-        reviewsEl.min = included;
-        if (fromReviews) {
-            extra = Math.max(0, clamp(reviewsEl) - included);
-        }
-        reviewsEl.value = included + extra;
-        var reviews = included + extra;
 
         var sessionsCost = sessions * rate.pkg;
-        var extraCost = extra * EXTRA_REVIEW;
-        var total = sessionsCost + extraCost;
-        var savings = sessions * (rate.full - rate.pkg) + included * FULL_REVIEW + extra * (FULL_REVIEW - EXTRA_REVIEW);
+        var total = sessionsCost;
+        var savings = sessions * (rate.full - rate.pkg);
 
 
         $('row-sessions-name').textContent = plural(sessions, 'one-hour session');
         $('row-sessions-note').textContent = '× ' + money(rate.pkg) + '/hr';
         $('row-sessions-price').textContent = money(sessionsCost);
 
-        $('row-included-name').textContent = plural(included, 'on-demand essay review');
-        $('row-included-note').textContent = 'included · ' + money(included * FULL_REVIEW) + ' value';
-
-        $('row-extra').hidden = extra === 0;
-        $('row-extra-name').textContent = plural(extra, 'additional essay review');
-        $('row-extra-note').textContent = '× ' + money(EXTRA_REVIEW);
-        $('row-extra-price').textContent = money(extraCost);
-
         $('total').textContent = total.toLocaleString('en-US');
 
-        var fullPrice = sessions * rate.full + (included + extra) * FULL_REVIEW;
+        var fullPrice = sessions * rate.full;
         var pct = Math.round(savings / fullPrice * 100);
 
         $('save-total-price').textContent = money(savings);
@@ -643,29 +589,26 @@
         }
 
         syncStepperButtons(sessionsEl);
-        syncStepperButtons(reviewsEl);
     }
 
     document.querySelectorAll('button[data-step]').forEach(function (b) {
         b.addEventListener('click', function () {
             var el = $(b.dataset.step);
             el.value = (parseInt(el.value, 10) || +el.min) + (+b.dataset.dir);
-            update(el === reviewsEl);
+            update();
         });
     });
 
-    [sessionsEl, reviewsEl].forEach(function (el) {
-        el.addEventListener('input', function () {
-            if (el.value === '') return; // let the user clear the field mid-edit
-            update(el === reviewsEl);
-        });
-        el.addEventListener('blur', function () { update(el === reviewsEl); });
+    sessionsEl.addEventListener('input', function () {
+        if (sessionsEl.value === '') return; // let the user clear the field mid-edit
+        update();
     });
-    startEl.addEventListener('input', function () { update(false); });
-    startEl.addEventListener('change', function () { update(false); });
-    radios.forEach(function (r) { r.addEventListener('change', function () { update(false); }); });
+    sessionsEl.addEventListener('blur', function () { update(); });
+    startEl.addEventListener('input', function () { update(); });
+    startEl.addEventListener('change', function () { update(); });
+    radios.forEach(function (r) { r.addEventListener('change', function () { update(); }); });
 
-    update(false);
+    update();
 })();
 </script>
 
